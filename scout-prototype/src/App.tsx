@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { journeySteps, type Journey, type Step } from './steps';
 
 type Route = { type: 'start' } | { type: 'step'; journey: Journey; number: number } | { type: 'done'; journey: Journey };
@@ -164,13 +164,17 @@ export function App() {
         <div className="persona"><span className="avatar">R</span><div className="persona-copy"><strong>{step.title}</strong><p>{step.explanation}</p></div></div>
         <div className="bar-right"><span className="journey-label">JOURNEY {route.journey}</span><button className="nav-button next" onClick={next}>{last ? 'Finish' : 'Next'} <span aria-hidden="true">→</span></button></div>
       </header>
-      <section className={`stage transition ${fading ? 'is-fading' : ''}`} ref={stageRef} aria-label={`Journey ${route.journey}, step ${route.number}`}>
-        <div className="screen" style={{ width: `${1440 * scale}px`, height: `${900 * scale}px` }} onClick={miss}>
-          <img src={imageUrl(step.image)} alt={`Scout CRM screen ${step.image.slice(0, 2)}`} draggable={false} />
-          {hotspot && step.callout && step.tipSide && <>
-            <button className="hotspot" aria-label={step.callout} style={{ left: `${hotspot.x / 1440 * 100}%`, top: `${hotspot.y / 900 * 100}%`, width: `${hotspot.w / 1440 * 100}%`, height: `${hotspot.h / 900 * 100}%` }} onClick={event => { event.stopPropagation(); next(); }} />
-            <div key={step.image} className={`callout ${step.tipSide} ${shake ? 'shake' : ''}`} style={{ '--x': `${(hotspot.x + hotspot.w / 2) / 1440 * 100}%`, '--y': `${(hotspot.y + hotspot.h / 2) / 900 * 100}%`, '--left': `${hotspot.x / 1440 * 100}%`, '--right': `${(hotspot.x + hotspot.w) / 1440 * 100}%`, '--top': `${hotspot.y / 900 * 100}%`, '--bottom': `${(hotspot.y + hotspot.h) / 900 * 100}%` } as CSSProperties} role="status">{step.callout}</div>
-          </>}
+      <section className={`stage transition ${fading ? 'is-fading' : ''}`} aria-label={`Journey ${route.journey}, step ${route.number}`}>
+        <div className="screen-slot" ref={stageRef}>
+          <div className="screen" style={{ width: `${1440 * scale}px`, height: `${900 * scale}px` }} onClick={miss}>
+            <img src={imageUrl(step.image)} alt={`Scout CRM screen ${step.image.slice(0, 2)}`} draggable={false} />
+            {hotspot && step.callout &&
+              <button className="hotspot" aria-label={step.callout} style={{ left: `${hotspot.x / 1440 * 100}%`, top: `${hotspot.y / 900 * 100}%`, width: `${hotspot.w / 1440 * 100}%`, height: `${hotspot.h / 900 * 100}%` }} onClick={event => { event.stopPropagation(); next(); }} />
+            }
+          </div>
+        </div>
+        <div className="helper-rail">
+          {hotspot && step.callout && <div key={step.image} className={`helper-bubble ${shake ? 'shake' : ''}`} role="status"><span className="helper-cue" aria-hidden="true">↖</span>{step.callout}</div>}
         </div>
       </section>
     </main>

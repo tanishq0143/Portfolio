@@ -25,7 +25,7 @@ export const steps: Step[] = [
   { journey: 2, number: 1, image: '08.png', title, explanation: 'Thursday. Before the call, Scout gives a one-page brief: who decides, who negotiates price, and what to expect.', callout: 'Click Join call with Scout to start the call.', hotspot: { x: 356, y: 706, w: 181, h: 48 }, tipSide: 'above' },
   { journey: 2, number: 2, image: '09.png', title, explanation: 'On the live call Puma pushes on price. Scout listens and shows Ravi a suggested answer on the side.', callout: 'Click the highlighted suggestion to use it.', hotspot: { x: 1067, y: 484, w: 330, h: 67 }, tipSide: 'left' },
   { journey: 2, number: 3, image: '10.png', title, explanation: 'Ravi holds the price. Puma agrees. Scout notes what was agreed.', callout: 'Click the highlighted button to have Scout prepare the quote.', hotspot: { x: 1067, y: 333, w: 163, h: 44 }, tipSide: 'left' },
-  { journey: 2, number: 4, image: '11.png', title, explanation: 'The call has ended. Scout drafts the quote in the same chat. Ravi checks it before it goes out.', callout: 'Click the highlighted button to approve and send the quote.', hotspot: { x: 1231, y: 551, w: 185, h: 44 }, tipSide: 'above' },
+  { journey: 2, number: 4, image: '11.png', title, explanation: 'The call has ended. Scout drafts the quote in the same chat. Ravi checks it before it goes out.', callout: 'Click the highlighted button to approve and send the quote.', hotspot: { x: 1230, y: 475, w: 185, h: 42 }, tipSide: 'above' },
   { journey: 2, number: 5, image: '12.png', title, explanation: "Friday. The deal is signed. Ravi's target bar now shows ₹6.24 cr of ₹6 cr. Target hit." },
 ];
 
